@@ -1,0 +1,166 @@
+{
+  "stage": "06_remediation",
+  "timestamp_utc": "2026-12-12T11:12:53Z",
+  "host_before": {
+    "cpu_percent": 35.7,
+    "ram_total_gib": 15.88,
+    "ram_available_gib": 5.47,
+    "ram_percent_used": 65.5
+  },
+  "hardware_inventory": {
+    "capture_devices": [],
+    "playback_devices": [
+      {
+        "id": 0,
+        "name": "Speakers (Realtek High Definiti"
+      }
+    ],
+    "cameras_detected": [
+      0
+    ]
+  },
+  "voice": {
+    "microphone_hardware": {
+      "test_classification": "hardware_not_present_NOT_RUN",
+      "status": "NOT_RUN_NO_MIC_DEVICE"
+    },
+    "vad": {
+      "test_classification": "recorded_audio_and_synthetic_silence",
+      "silence": {
+        "speech_detected": false,
+        "latency_ms": 8.53,
+        "peak_rss_mib": 62.0
+      },
+      "en_speech": {
+        "speech_detected": true,
+        "speech_chunks": 66,
+        "latency_ms": 20.29,
+        "peak_rss_mib": 62.2
+      }
+    },
+    "stt": {
+      "test_classification": "recorded_audio",
+      "en": {
+        "engine": "faster_whisper_tiny_int8",
+        "text": "Open the browser and check today's weather.",
+        "latency_s": 1.771,
+        "peak_rss_mib": 157.6,
+        "degraded_local": false
+      },
+      "hi": {
+        "engine": "vosk_small_hi_0.22",
+        "text": "\u0928\u092e\u0938\u094d\u0924\u0947 \u092d\u093e\u0908 \u0906\u091c \u0915\u093e \u092e\u094c\u0938\u092e \u0915\u0948\u0938\u093e \u0939\u0948 \u0914\u0930 \u092e\u0947\u0930\u093e \u0915\u0948\u0932\u0947\u0902\u0921\u0930 \u0916\u094b\u0932\u094b",
+        "latency_s": 2.322,
+        "peak_rss_mib": 199.0,
+        "degraded_local": false
+      },
+      "hinglish": {
+        "engine": "whisper_cpp_tiny",
+        "text": "By odds call with a check caro or chrome open caro do.",
+        "latency_s": 23.126,
+        "peak_rss_mib": 188.0,
+        "degraded_local": true
+      }
+    },
+    "speaker_id": {
+      "test_classification": "recorded_audio_persistent_dpapi_vault",
+      "embedding_dim": 256,
+      "enroll_ms": 1163.47,
+      "same_recording": {
+        "status": "matched",
+        "similarity": 1.0,
+        "latency_ms": 96.81,
+        "peak_rss_mib": 93.9
+      },
+      "independent_trimmed": {
+        "status": "matched",
+        "similarity": 0.9623,
+        "latency_ms": 85.79
+      },
+      "different_michael": {
+        "status": "unknown",
+        "similarity": 0.0936
+      },
+      "different_daniel": {
+        "status": "unknown",
+        "similarity": 0.0088
+      },
+      "different_hi_alpha": {
+        "status": "unknown",
+        "similarity": 0.3595
+      },
+      "is_authentication": false
+    },
+    "tts_and_playback": {
+      "piper_en": {
+        "test_classification": "real_hardware_speaker",
+        "status": "ok",
+        "synthesis_s": 5.003,
+        "audio_bytes": 155296,
+        "playback_status": "played",
+        "playback_device": "Speakers (Realtek High Definiti",
+        "playback_duration_s": 3.537
+      },
+      "hi_local": {
+        "status": "unsupported_language",
+        "note": "Local neural Hindi/Hinglish TTS unavailable on this CPU host (Piper HI crashed; Sherpa lacks Devanagari frontend; Kokoro too slow)."
+      },
+      "active_barge_in": {
+        "test_classification": "real_hardware_speaker",
+        "stop_latency_ms": 18.49,
+        "playback_result": "interrupted",
+        "played_before_stop_s": 0.018
+      }
+    }
+  },
+  "vision": {
+    "real_camera_hardware": {
+      "test_classification": "real_hardware_camera",
+      "camera_index": 0,
+      "startup_ms": 2140.11,
+      "first_frame_ms": 31.68,
+      "capture_ok": true,
+      "frame_bytes": 5530,
+      "shutdown_ms": 304.45,
+      "final_state": "OFF"
+    },
+    "pipeline": {
+      "test_classification": "synthetic_two_person_composite_from_real_photos",
+      "vault_dpapi_aesgcm": {
+        "enroll_ms": 218.48,
+        "decrypt_ms": 180.43
+      },
+      "two_person_composite": {
+        "face_count": 2,
+        "total_ms": 353.57,
+        "peak_rss_mib": 233.0,
+        "statuses": [
+          "matched",
+          "unknown"
+        ]
+      },
+      "low_light": {
+        "low_light": true,
+        "mean_luma": 46.2,
+        "statuses": [
+          "uncertain",
+          "unknown"
+        ]
+      }
+    }
+  },
+  "multimodal": {
+    "test_classification": "local_central_brain_with_structured_context",
+    "total_ms": 10383.71,
+    "model_used": "qwen2_5_1_5b_instruct",
+    "execution_target": "local",
+    "context_sent_to_brain": true,
+    "reply_preview": "Currently, two faces are visible. One face is recognized and has a smile, eye closure, and a raised brow. The other face is not recognized and has low lighting."
+  },
+  "host_after": {
+    "cpu_percent": 50.8,
+    "ram_total_gib": 15.88,
+    "ram_available_gib": 5.44,
+    "ram_percent_used": 65.8
+  }
+}
